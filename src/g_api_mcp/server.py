@@ -62,11 +62,17 @@ from g_api_mcp import gmail as _gmail  # noqa: F401 E402
 from g_api_mcp import calendar as _calendar  # noqa: F401 E402
 from g_api_mcp import tasks as _tasks  # noqa: F401 E402
 from g_api_mcp import contacts as _contacts  # noqa: F401 E402
-from g_api_mcp import sync as _sync  # noqa: F401 E402  — registers tasks_sync_to_vault tool
+from g_api_mcp import sync as _sync  # noqa: F401 E402
+from g_api_mcp import advanced as _advanced  # noqa: F401 E402
 
 
 def main() -> None:
     log.info("g-api-mcp server starting (stdio transport)")
+    from g_api_mcp.state.database import init_db
+    try:
+        init_db()
+    except Exception as e:
+        log.error("Failed to initialize database: %s", e)
     mcp.run()
 
 
